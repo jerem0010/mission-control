@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="referrer" content="no-referrer">
+    <title>Mission Control</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Aller à la supervision</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">›_</span>
+        <h1>Mission Control</h1>
+      </div>
+      <div class="top-actions">
+        <label class="live-control"><input id="live-toggle" type="checkbox" checked> Suivi en direct</label>
+        <span id="live-status" class="live-status" role="status">Connexion…</span>
+        <span id="snapshot-time" class="snapshot-time"></span>
+        <button id="refresh" class="button button-primary" type="button">
+          <span aria-hidden="true">↻</span> Rafraîchir
+        </button>
+      </div>
+    </header>
+    <main id="workspace" class="workspace">
+      <section class="controls" aria-label="Sélection du contexte">
+        <label class="field">
+          <span>Projet</span>
+          <select id="project-select" disabled>
+            <option>Tous les projets</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Session</span>
+          <select id="session-select" disabled>
+            <option>Chargement…</option>
+          </select>
+        </label>
+      </section>
+      <p id="catalog-status" class="notice" role="status">Chargement de la télémétrie locale…</p>
+      <details id="diagnostics" class="diagnostics" hidden>
+        <summary id="diagnostic-title">Couverture des sources</summary>
+        <ul id="diagnostic-list"></ul>
+      </details>
+
+      <div class="board">
+        <aside class="panel tree-panel" aria-labelledby="tree-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="tree-title">Agents</h2>
+              <p>Dernier tour observé</p>
+            </div>
+            <span id="agent-count" class="count" hidden></span>
+          </div>
+          <p id="tree-status" class="empty" role="status">Chargement des agents…</p>
+          <ul id="agent-tree" class="agent-tree" aria-label="Hiérarchie des agents"></ul>
+        </aside>
+
+        <div class="observations">
+          <section class="panel agent-panel" aria-labelledby="agent-title">
+            <div class="panel-heading">
+              <h2 id="agent-title">Détails de l’agent</h2>
+              <span id="agent-status" class="pill" hidden></span>
+            </div>
+            <div id="agent-details" class="panel-body" aria-live="polite">
+              <p class="empty">Sélectionnez un agent pour consulter ses détails.</p>
+            </div>
+          </section>
+
+          <section class="panel history-panel" aria-labelledby="history-title">
+            <div class="panel-heading">
+              <h2 id="history-title">Observations</h2>
+              <span id="history-count" class="count" hidden></span>
+            </div>
+            <div class="history-toolbar">
+              <div class="tabs" role="group" aria-label="Type d’observation">
+                <button type="button" data-view="activities" aria-pressed="true">Activité</button>
+                <button type="button" data-view="turns" aria-pressed="false">Tours</button>
+                <button type="button" data-view="communications" aria-pressed="false">Communications</button>
+                <button type="button" data-view="tokens" aria-pressed="false">Jetons</button>
+              </div>
+              <label class="field history-field">
+                <span>Périmètre</span>
+                <select id="history-scope"></select>
+              </label>
+            </div>
+            <div id="token-summary" class="token-summary" hidden></div>
+            <label id="token-scope-field" class="field token-scope-field" hidden>
+              <span>Portée des observations</span>
+              <select id="token-scope">
+                <option value="response">Par réponse</option>
+                <option value="turn">Par tour</option>
+                <option value="thread">Par fil</option>
+              </select>
+            </label>
+            <p id="history-status" class="empty" role="status">Chargement…</p>
+            <ol id="history-list" class="history-list"></ol>
+            <div id="pagination" class="pagination" hidden>
+              <button id="prev-page" class="button" type="button">Précédent</button>
+              <span id="page-info" aria-live="polite"></span>
+              <button id="next-page" class="button" type="button">Suivant</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

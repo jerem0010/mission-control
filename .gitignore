@@ -1,0 +1,34 @@
+# Developer tooling and local telemetry
+.codex/
+.claude/
+AGENTS.md
+CLAUDE.md
+/tasks.json
+/PROGRESS.md
+/logs/
+auth.json
+credentials.json
+.env
+.env.*
+*.log
+*.jsonl
+!/tests/fixtures/session.jsonl
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Python and local build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/build/
+/dist/
+*.egg-info/
+.coverage
+/htmlcov/
+.DS_Store

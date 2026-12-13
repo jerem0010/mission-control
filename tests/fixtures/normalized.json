@@ -1,0 +1,47 @@
+{
+  "projects": [
+    {"id":"project-demo","name":"Synthetic project","roots":["/synthetic/fixture-project"],"sources":[{"source":"state_sqlite","record_type":"projects","record_key":"project-demo","schema_version":"synthetic-v1"},{"source":"state_sqlite","record_type":"project_roots","record_key":"root-demo","schema_version":"synthetic-v1"}]}
+  ],
+  "sessions": [
+    {"id":"session-demo","project_id":"project-demo","root_agent_id":"agent-root","started_at":"2025-01-01T10:00:00Z","sources":[{"source":"state_sqlite","record_type":"threads","record_key":"thread-root","schema_version":"synthetic-v1"}]}
+  ],
+  "agents": [
+    {"id":"agent-root","session_id":"session-demo","thread_id":"thread-root","sources":[{"source":"state_sqlite","record_type":"threads","record_key":"thread-root","schema_version":"synthetic-v1"}]},
+    {"id":"agent-worker","session_id":"session-demo","thread_id":"thread-worker","specialization":"synthetic-analysis","sources":[{"source":"state_sqlite","record_type":"threads","record_key":"thread-worker","schema_version":"synthetic-v1"}]},
+    {"id":"agent-helper","session_id":"session-demo","thread_id":"thread-helper","specialization":"synthetic-review","sources":[{"source":"state_sqlite","record_type":"threads","record_key":"thread-helper","schema_version":"synthetic-v1"}]},
+    {"id":"agent-leaf","session_id":"session-demo","thread_id":"thread-leaf","specialization":null,"sources":[{"source":"state_sqlite","record_type":"threads","record_key":"thread-leaf","schema_version":"synthetic-v1"}]}
+  ],
+  "agent_edges": [
+    {"id":"edge-worker","parent_agent_id":"agent-root","child_agent_id":"agent-worker","relationship_status":"open","sources":[{"source":"state_sqlite","record_type":"thread_spawn_edges","record_key":"edge-worker","schema_version":"synthetic-v1"}]},
+    {"id":"edge-helper","parent_agent_id":"agent-worker","child_agent_id":"agent-helper","relationship_status":"closed","sources":[{"source":"state_sqlite","record_type":"thread_spawn_edges","record_key":"edge-helper","schema_version":"synthetic-v1"}]},
+    {"id":"edge-leaf","parent_agent_id":"agent-helper","child_agent_id":"agent-leaf","relationship_status":null,"sources":[{"source":"state_sqlite","record_type":"thread_spawn_edges","record_key":"edge-leaf","schema_version":"synthetic-v1"}]}
+  ],
+  "turns": [
+    {"id":"thread-worker:turn-a","agent_id":"agent-worker","status":"completed","started_at":"2025-01-01T10:01:00Z","ended_at":"2025-01-01T10:01:08Z","duration_ms":8000,"sources":[{"source":"history_sqlite","record_type":"thread_turns","record_key":"thread-worker:turn-a","schema_version":"synthetic-v1"}]},
+    {"id":"thread-worker:turn-b","agent_id":"agent-worker","status":"completed","started_at":"2025-01-01T10:02:00Z","ended_at":"2025-01-01T10:02:05Z","duration_ms":5000,"sources":[{"source":"history_sqlite","record_type":"thread_turns","record_key":"thread-worker:turn-b","schema_version":"synthetic-v1"}]},
+    {"id":"thread-helper:turn-a","agent_id":"agent-helper","status":null,"duration_ms":null,"sources":[{"source":"history_sqlite","record_type":"thread_turns","record_key":"thread-helper:turn-a","schema_version":"synthetic-v1"}]}
+  ],
+  "activity_events": [
+    {"id":"event-1","agent_id":"agent-worker","turn_id":"thread-worker:turn-a","kind":"turn_started","occurred_at":"2025-01-01T10:01:00Z","sources":[{"source":"session_jsonl","record_type":"event_msg","record_key":"event-1","schema_version":"synthetic-v1"}]},
+    {"id":"item-1","agent_id":"agent-worker","turn_id":"thread-worker:turn-a","kind":"sub_agent_activity","occurred_at":"2025-01-01T10:01:01Z","sources":[{"source":"history_sqlite","record_type":"thread_items","record_key":"item-1","schema_version":"synthetic-v1"}]},
+    {"id":"item-2","agent_id":"agent-worker","turn_id":"thread-worker:turn-a","kind":"collab_agent_tool_call","occurred_at":"2025-01-01T10:01:02Z","sources":[{"source":"history_sqlite","record_type":"thread_items","record_key":"item-2","schema_version":"synthetic-v1"}]},
+    {"id":"item-3","agent_id":"agent-worker","turn_id":"thread-worker:turn-a","kind":"command_execution","occurred_at":"2025-01-01T10:01:03Z","sources":[{"source":"history_sqlite","record_type":"thread_items","record_key":"item-3","schema_version":"synthetic-v1"}]},
+    {"id":"item-jsonl-1","agent_id":"agent-worker","turn_id":"thread-worker:turn-a","kind":"response_item","occurred_at":"2025-01-01T10:01:03Z","sources":[{"source":"session_jsonl","record_type":"response_item","record_key":"item-jsonl-1","schema_version":"synthetic-v1"}]},
+    {"id":"item-4","agent_id":"agent-worker","turn_id":"thread-worker:turn-b","kind":"agent_message","occurred_at":"2025-01-01T10:02:02Z","sources":[{"source":"history_sqlite","record_type":"thread_items","record_key":"item-4","schema_version":"synthetic-v1"}]}
+  ],
+  "communication_events": [
+    {"id":"message-1","sender_agent_id":"agent-worker","recipient_agent_id":"agent-helper","turn_id":"thread-worker:turn-a","kind":"delegate","occurred_at":"2025-01-01T10:01:02Z","sources":[{"source":"session_jsonl","record_type":"inter_agent_communication_metadata","record_key":"message-1","schema_version":"synthetic-v1"}]},
+    {"id":"message-2","sender_agent_id":"agent-worker","recipient_agent_id":null,"turn_id":"thread-worker:turn-b","occurred_at":"2025-01-01T10:02:02Z","sources":[{"source":"session_jsonl","record_type":"inter_agent_communication_metadata","record_key":"message-2","schema_version":"synthetic-v1"}]}
+  ],
+  "token_usage": [
+    {"id":"usage-a1:usage","scope":"usage","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-a","observed_at":"2025-01-01T10:01:04Z","input_tokens":80,"cached_input_tokens":20,"uncached_input_tokens":60,"output_tokens":20,"reasoning_output_tokens":5,"total_tokens":100,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-a1","schema_version":"synthetic-v1"}]},
+    {"id":"usage-a1:turn","scope":"turn","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-a","observed_at":"2025-01-01T10:01:04Z","input_tokens":80,"cached_input_tokens":20,"uncached_input_tokens":60,"output_tokens":20,"reasoning_output_tokens":5,"total_tokens":100,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-a1","schema_version":"synthetic-v1"}]},
+    {"id":"usage-a1:thread","scope":"thread","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-a","observed_at":"2025-01-01T10:01:04Z","input_tokens":80,"cached_input_tokens":20,"uncached_input_tokens":60,"output_tokens":20,"reasoning_output_tokens":5,"total_tokens":100,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-a1","schema_version":"synthetic-v1"}]},
+    {"id":"usage-a2:usage","scope":"usage","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-a","observed_at":"2025-01-01T10:01:08Z","input_tokens":40,"cached_input_tokens":0,"uncached_input_tokens":40,"output_tokens":10,"reasoning_output_tokens":2,"total_tokens":50,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-a2","schema_version":"synthetic-v1"}]},
+    {"id":"usage-a2:turn","scope":"turn","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-a","observed_at":"2025-01-01T10:01:08Z","input_tokens":120,"cached_input_tokens":20,"uncached_input_tokens":100,"output_tokens":30,"reasoning_output_tokens":7,"total_tokens":150,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-a2","schema_version":"synthetic-v1"}]},
+    {"id":"usage-a2:thread","scope":"thread","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-a","observed_at":"2025-01-01T10:01:08Z","input_tokens":120,"cached_input_tokens":20,"uncached_input_tokens":100,"output_tokens":30,"reasoning_output_tokens":7,"total_tokens":150,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-a2","schema_version":"synthetic-v1"}]},
+    {"id":"usage-b1:usage","scope":"usage","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-b","observed_at":"2025-01-01T10:02:05Z","input_tokens":60,"output_tokens":20,"total_tokens":80,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-b1","schema_version":"synthetic-v1"}]},
+    {"id":"usage-b1:turn","scope":"turn","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-b","observed_at":"2025-01-01T10:02:05Z","input_tokens":60,"output_tokens":20,"total_tokens":80,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-b1","schema_version":"synthetic-v1"}]},
+    {"id":"usage-b1:thread","scope":"thread","agent_id":"agent-worker","thread_id":"thread-worker","turn_id":"thread-worker:turn-b","observed_at":"2025-01-01T10:02:05Z","input_tokens":180,"output_tokens":50,"total_tokens":230,"sources":[{"source":"session_jsonl","record_type":"token_usage_record","record_key":"usage-b1","schema_version":"synthetic-v1"}]}
+  ]
+}
